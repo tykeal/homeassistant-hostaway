@@ -30,7 +30,7 @@ jobs:
       PRE_COMMIT_TO_REF: ${{ github.event.pull_request.head.sha }}
     steps:
       # yamllint disable-line rule:line-length
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: audit
 
@@ -55,7 +55,7 @@ jobs:
         id: files
         # Use the executor directly: the reusable workflow only exports its plan.
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/standalone-linting-action@0a60cf5241a83be396fdd56bb63e9be11dd90b06  # v0.10.2
+        uses: lfreleng-actions/standalone-linting-action@96bbeaa3915474c1e68cc7c902721f8bc3ecc9e2  # v0.11.0
         with:
           no_checkout: 'true'
           cache_hooks: 'false'
@@ -68,7 +68,7 @@ jobs:
         id: messages
         # File hooks with implicit stages must not lint the temporary message path.
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/standalone-linting-action@0a60cf5241a83be396fdd56bb63e9be11dd90b06  # v0.10.2
+        uses: lfreleng-actions/standalone-linting-action@96bbeaa3915474c1e68cc7c902721f8bc3ecc9e2  # v0.11.0
         with:
           no_checkout: 'true'
           cache_hooks: 'false'
